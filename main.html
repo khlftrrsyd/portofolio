@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khalifatur Rasyid — Research Analyst Portfolio</title>
+  <meta name="description" content="Portfolio Khalifatur Rasyid — Fresh Graduate SMAN 1 Kertosono, Research Analyst, Information Enhancer." />
+  <meta name="author" content="Khalifatur Rasyid" />
+  <meta name="theme-color" content="#c9a96e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <style>
+    .scramble-active { color:rgba(0,212,255,0.5); }
+
+    #scroll-progress {
+      position:fixed; top:0; left:0; height:2px;
+      background:linear-gradient(90deg,var(--clr-blue-primary),var(--clr-cyan));
+      z-index:200; width:0%; transition:width .1s linear;
+      box-shadow:0 0 8px var(--clr-cyan);
+    }
+
+    .skills, .research, .projects { position:relative; }
+    .skills::after, .research::after, .projects::after {
+      content:''; position:absolute;
+      width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 70%);
+      left:var(--glow-x,50%); top:var(--glow-y,50%);
+      transform:translate(-50%,-50%); pointer-events:none;
+      transition:left .15s, top .15s; z-index:0;
+    }
+
+    /* Ensure section content stays above ::after pseudo */
+    .container { position:relative; z-index:1; }
+
+    /* About avatar large glow */
+    .about-avatar::after {
+      content:'';
+      position:absolute; inset:-1px;
+      border-radius:inherit;
+      background:linear-gradient(135deg, rgba(0,212,255,0.08), transparent);
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body class="main-body">
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Background Canvas -->
+  <canvas id="main-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">[</span>KR<span class="logo-bracket">]</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about"    class="nav-link" data-section="about"    data-index="01.">About</a></li>
+        <li><a href="#skills"   class="nav-link" data-section="skills"   data-index="02.">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects" data-index="03.">Projects</a></li>
+        <li><a href="#research" class="nav-link" data-section="research" data-index="04.">Research</a></li>
+        <li><a href="#contact"  class="nav-link" data-section="contact"  data-index="05.">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ══════════════════════════════════════════
+         HERO SECTION
+         ══════════════════════════════════════════ -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb-2" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-content">
+
+          <div class="hero-badge reveal">
+            <span class="hero-badge-dot"></span>
+            <span class="font-mono text-xs">Open to Opportunities</span>
+          </div>
+
+          <h1 class="hero-name reveal delay-1" data-glitch>
+            <span class="first-name">Khalifatur</span>
+            <span class="last-name">Rasyid</span>
+          </h1>
+
+          <div class="hero-title-dynamic reveal delay-2">
+            <span class="type-prefix">&gt;&nbsp;</span>
+            <span class="typed-text"></span>
+            <span class="cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc reveal delay-3">
+            Pernahkah kamu bertanya — apa yang terjadi ketika data mentah
+            bertemu dengan pikiran yang <em style="color:var(--clr-cyan);font-style:normal;font-weight:600;">tepat</em>?
+            Di sinilah jawabannya. Temukan bagaimana <strong style="color:var(--clr-white);">Research &amp; Analysis</strong>
+            bisa mengubah informasi biasa menjadi sesuatu yang benar-benar bernilai.
+          </p>
+
+          <div class="hero-actions reveal delay-4">
+            <a href="#projects" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              Lihat Portfolio
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Hubungi Saya
+            </a>
+          </div>
+
+          <div class="hero-meta reveal delay-5">
+            <div class="hero-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Tanjunganom, Nganjuk, Jawa Timur</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>SMAN 1 Kertosono — Lulusan 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Panel — Flip Card -->
+        <div class="hero-visual reveal-scale delay-3">
+          <div class="hero-flip-card" id="hero-flip-card" role="button" tabindex="0" aria-label="Klik untuk membalik kartu profil">
+
+            <!-- FRONT: Profile JSON -->
+            <div class="hero-flip-front">
+              <div class="hero-visual-frame">
+                <div class="hero-vis-header">
+                  <div class="hero-vis-dot"></div>
+                  <div class="hero-vis-dot"></div>
+                  <div class="hero-vis-dot"></div>
+                  <span class="hero-vis-title">kr_profile.json</span>
+                </div>
+                <div class="hero-vis-body">
+                  <div class="hero-vis-line"><span class="vis-punct">{</span></div>
+                  <div class="hero-vis-line" style="padding-left:1rem">
+                    <span class="vis-key">"name"</span><span class="vis-punct">: </span><span class="vis-str">"Khalifatur Rasyid"</span><span class="vis-punct">,</span>
+                  </div>
+                  <div class="hero-vis-line" style="padding-left:1rem">
+                    <span class="vis-key">"type"</span><span class="vis-punct">: </span><span class="vis-str">"Enhancer"</span><span class="vis-punct">,</span>
+                  </div>
+                  <div class="hero-vis-line" style="padding-left:1rem">
+                    <span class="vis-key">"passion"</span><span class="vis-punct">: </span><span class="vis-str">"Research &amp; Analysis"</span><span class="vis-punct">,</span>
+                  </div>
+                  <div class="hero-vis-line" style="padding-left:1rem">
+                    <span class="vis-key">"status"</span><span class="vis-punct">: </span><span class="vis-bool">true</span><span class="vis-punct">,</span>
+                  </div>
+                  <div class="hero-vis-line" style="padding-left:1rem">
+                    <span class="vis-key">"depth"</span><span class="vis-punct">: </span><span class="vis-num">∞</span>
+                  </div>
+                  <div class="hero-vis-line"><span class="vis-punct">}</span></div>
+                </div>
+                <div style="padding:0 1.25rem 1.25rem;">
+                  <div style="font-family:var(--font-mono);font-size:10px;color:rgba(201,169,110,0.5);margin-bottom:0.5rem;letter-spacing:0.1em;">SKILL.RADAR()</div>
+                  <div class="hero-vis-chart" id="hero-vis-bars"></div>
+                </div>
+                <!-- Hover hint -->
+                <div class="flip-hint" aria-hidden="true">Klik untuk flip ↻</div>
+              </div>
+            </div>
+
+            <!-- BACK: Fun fact / contact nudge -->
+            <div class="hero-flip-back">
+              <div class="hero-visual-frame hero-flip-back-frame">
+                <div class="flip-back-content">
+                  <div class="flip-back-icon" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                  </div>
+                  <p class="flip-back-title">Penasaran?</p>
+                  <p class="flip-back-text">Setiap data punya cerita. Biarkan saya yang menemukannya untuk Anda.</p>
+                  <a href="#contact" class="flip-back-cta">Mari Ngobrol →</a>
+                </div>
+                <div class="flip-back-hint" aria-hidden="true">Klik untuk kembali ↩</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <span class="scroll-label">SCROLL</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="var(--clr-gold)" stroke-width="1.5">
+          <rect x="1" y="1" width="14" height="22" rx="7"/>
+          <circle cx="8" cy="7" r="2" fill="var(--clr-gold)">
+            <animate attributeName="cy" values="7;14;7" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         ABOUT SECTION
+         ══════════════════════════════════════════ -->
+    <section id="about" class="about" aria-label="About Khalifatur Rasyid">
+      <div class="container">
+        <div class="about-grid">
+
+          <div class="about-visual reveal-left">
+            <div class="about-avatar-wrap">
+              <div class="about-avatar-ring" aria-hidden="true"></div>
+              <div class="about-avatar-ring" aria-hidden="true"></div>
+              <div class="about-avatar">
+                <img
+                  src="assets/profile.png"
+                  alt="Foto Khalifatur Rasyid"
+                  class="about-avatar-photo"
+                  draggable="false"
+                />
+              </div>
+            </div>
+
+            <!-- Role chips: horizontal row, interactive -->
+            <div class="about-role-chips" aria-label="Roles">
+              <button class="about-role-chip" type="button" data-hover aria-label="Enhancer">
+                <span class="chip-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="chip-label">Enhancer</span>
+              </button>
+              <button class="about-role-chip" type="button" data-hover aria-label="Researcher">
+                <span class="chip-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <span class="chip-label">Researcher</span>
+              </button>
+              <button class="about-role-chip" type="button" data-hover aria-label="Analyst">
+                <span class="chip-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+                <span class="chip-label">Analyst</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="about-text">
+            <div class="section-label reveal">About Me</div>
+            <h2 class="section-title reveal delay-1">Siapa Saya <span>Sebenarnya?</span></h2>
+
+            <p class="section-desc reveal delay-2" style="margin-top:1rem;">
+              Saya adalah Khalifatur Rasyid, fresh graduate dari SMA Negeri 1 Kertosono Nganjuk.
+              Saya bukan sekadar seseorang yang menerima informasi — saya adalah seseorang yang
+              <strong style="color:var(--clr-white);">mengolah, merefine, dan menyempurnakan</strong>
+              informasi menjadi sesuatu yang jauh lebih bernilai.
+            </p>
+
+            <div class="about-enhancer-box reveal delay-3">
+              <div class="about-enhancer-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--clr-cyan)" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                &nbsp;Tipe: Enhancer
+              </div>
+              <p class="about-enhancer-text">
+                Seorang Enhancer mengambil informasi yang tersedia — dari berbagai sumber —
+                lalu meningkatkannya, mengombinasikannya, dan memperhalusnya hingga menjadi
+                sebuah <em style="color:var(--clr-cyan);">mahakarya</em>. Bukan sekadar tahu,
+                tetapi memahami dengan kedalaman yang tidak banyak orang miliki.
+              </p>
+            </div>
+
+            <p class="section-desc reveal delay-4">
+              Passion saya ada di <strong style="color:var(--clr-cyan);">riset dan analisis</strong>.
+              Kemampuan Enhancer saya sangat cocok untuk menjadi seorang analis —
+              mengambil data mentah, menemukan pola tersembunyi, dan menghasilkan
+              wawasan yang dapat menggerakkan keputusan.
+            </p>
+
+            <div class="about-info-grid reveal delay-5">
+              <div class="about-info-item">
+                <span class="about-info-key">Status</span>
+                <span class="about-info-val">Fresh Graduate 2026</span>
+              </div>
+              <div class="about-info-item">
+                <span class="about-info-key">Sekolah</span>
+                <span class="about-info-val">SMAN 1 Kertosono</span>
+              </div>
+              <div class="about-info-item">
+                <span class="about-info-key">Domisili</span>
+                <span class="about-info-val">Nganjuk, Jawa Timur</span>
+              </div>
+              <div class="about-info-item">
+                <span class="about-info-key">Tipe</span>
+                <span class="about-info-val">Enhancer / Analyst</span>
+              </div>
+              <div class="about-info-item">
+                <span class="about-info-key">Bidang</span>
+                <span class="about-info-val">Research &amp; Analysis</span>
+              </div>
+              <div class="about-info-item">
+                <span class="about-info-key">Mode</span>
+                <span class="about-info-val" style="color:var(--clr-accent);">Open to Work ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;margin-top:4rem;">
+          <div class="stat-card reveal">
+            <div class="stat-number" data-count="100" data-suffix="%">0%</div>
+            <div class="stat-label">Tingkat Komitmen</div>
+          </div>
+          <div class="stat-card reveal delay-1">
+            <div class="stat-number" style="font-size:3rem;">∞</div>
+            <div class="stat-label">Kedalaman Berpikir</div>
+          </div>
+          <div class="stat-card reveal delay-2">
+            <div class="stat-number" data-count="3" data-suffix="+">0+</div>
+            <div class="stat-label">Bidang Minat Riset</div>
+          </div>
+          <div class="stat-card reveal delay-3">
+            <div class="stat-number" style="font-size:2rem;">2026</div>
+            <div class="stat-label">Tahun Lulus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         SKILLS SECTION
+         ══════════════════════════════════════════ -->
+    <section id="skills" class="skills" aria-label="Skills and competencies">
+      <div class="container section-py">
+        <div class="reveal">
+          <div class="section-label">Competencies</div>
+          <h2 class="section-title">Skill &amp; <span>Kemampuan</span></h2>
+          <p class="section-desc" style="margin-top:1rem;">Kemampuan yang saya kembangkan secara mendalam — bukan sekadar di permukaan.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Hard Skills -->
+          <div>
+            <div class="skills-col-title reveal">Analytical Depth</div>
+
+            <div class="skill-category reveal delay-1">
+              <div class="skill-category-title">Research &amp; Analysis</div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Critical Thinking</span>
+                  <span class="skill-bar-pct">92%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="92"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Information Synthesis</span>
+                  <span class="skill-bar-pct">95%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="95"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Data Interpretation</span>
+                  <span class="skill-bar-pct">80%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="80"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Pattern Recognition</span>
+                  <span class="skill-bar-pct">88%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="88"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Academic Writing</span>
+                  <span class="skill-bar-pct">82%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="82"></div></div>
+              </div>
+            </div>
+
+            <div class="skill-category reveal delay-2" style="margin-top:2rem;">
+              <div class="skill-category-title">Technical Proficiency</div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Microsoft Office Suite</span>
+                  <span class="skill-bar-pct">85%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="85"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Internet Research</span>
+                  <span class="skill-bar-pct">90%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="90"></div></div>
+              </div>
+              <div class="skill-bar-wrap">
+                <div class="skill-bar-header">
+                  <span class="skill-bar-name">Data Visualization</span>
+                  <span class="skill-bar-pct">75%</span>
+                </div>
+                <div class="skill-bar-track"><div class="skill-bar-fill" data-target="75"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div>
+            <div class="skills-col-title reveal">The Enhancer Traits</div>
+
+            <div class="skill-category reveal delay-1">
+              <div class="skill-category-title">Core Character</div>
+              <div class="skill-hexgrid">
+                <div class="skill-hex" data-tooltip="Mengambil info dari berbagai sumber">Information Gathering</div>
+                <div class="skill-hex" data-tooltip="Menyempurnakan informasi">Refinement</div>
+                <div class="skill-hex" data-tooltip="Memadukan konsep dari berbagai bidang">Synthesis</div>
+                <div class="skill-hex" data-tooltip="Selalu bertanya mengapa">Curiosity</div>
+                <div class="skill-hex" data-tooltip="Detail dan teliti">Meticulousness</div>
+                <div class="skill-hex" data-tooltip="Memproses informasi kompleks">Deep Processing</div>
+                <div class="skill-hex" data-tooltip="Mengkoneksikan titik-titik">Lateral Thinking</div>
+                <div class="skill-hex" data-tooltip="Adaptif terhadap perspektif baru">Open-mindedness</div>
+              </div>
+            </div>
+
+            <div class="skill-category reveal delay-2" style="margin-top:2rem;">
+              <div class="skill-category-title">Professional Skills</div>
+              <div class="skill-hexgrid">
+                <div class="skill-hex">Problem Solving</div>
+                <div class="skill-hex">Time Management</div>
+                <div class="skill-hex">Self-directed Learning</div>
+                <div class="skill-hex">Attention to Detail</div>
+                <div class="skill-hex">Logical Reasoning</div>
+                <div class="skill-hex">Communication</div>
+                <div class="skill-hex">Adaptability</div>
+              </div>
+            </div>
+
+            <div class="skill-category reveal delay-3" style="margin-top:2rem;">
+              <div class="skill-category-title">Languages</div>
+              <div class="skill-hexgrid">
+                <div class="skill-hex" style="color:var(--clr-white);">🇮🇩 Indonesia — Native</div>
+                <div class="skill-hex">🇬🇧 English — Intermediate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         PROJECTS SECTION
+         ══════════════════════════════════════════ -->
+    <section id="projects" class="projects" aria-label="Portfolio projects">
+      <div class="container section-py">
+        <div class="reveal">
+          <div class="section-label">Portfolio</div>
+          <h2 class="section-title">Karya &amp; <span>Proyek</span></h2>
+          <p class="section-desc" style="margin-top:1rem;">Kumpulan hasil analisis, riset, dan karya yang mencerminkan kemampuan Enhancer saya.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card reveal">
+            <div class="project-card-header">
+              <div class="project-icon-wrap">🔍</div>
+              <span class="project-status">FEATURED</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Deep Information Analysis</h3>
+              <p class="project-desc">Studi mendalam tentang pola informasi — mengambil data dari berbagai sumber, melakukan cross-referencing, dan menghasilkan sintesis yang komprehensif menggunakan pendekatan Enhancer Method.</p>
+              <div class="project-tags">
+                <span class="tag tag-cyan">Research</span>
+                <span class="tag tag-blue">Synthesis</span>
+                <span class="tag tag-accent">Analysis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Detail
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-1">
+            <div class="project-card-header">
+              <div class="project-icon-wrap">🗺️</div>
+              <span class="project-status wip">IN PROGRESS</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Knowledge Mapping System</h3>
+              <p class="project-desc">Membangun sistem pemetaan pengetahuan personal — menghubungkan konsep-konsep dari berbagai bidang ilmu untuk membentuk jaringan wawasan yang saling mendukung satu sama lain.</p>
+              <div class="project-tags">
+                <span class="tag tag-cyan">Mind Mapping</span>
+                <span class="tag tag-blue">Knowledge Graph</span>
+                <span class="tag tag-accent">System</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Detail
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-2">
+            <div class="project-card-header">
+              <div class="project-icon-wrap">📈</div>
+              <span class="project-status">COMPLETE</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Trend Analysis Report</h3>
+              <p class="project-desc">Riset tren terkini di berbagai sektor — menganalisis perubahan, mengidentifikasi pola, dan menarik kesimpulan yang dapat menjadi dasar pengambilan keputusan strategis.</p>
+              <div class="project-tags">
+                <span class="tag tag-cyan">Trend</span>
+                <span class="tag tag-blue">Report</span>
+                <span class="tag tag-accent">Strategy</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Report
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-3">
+            <div class="project-card-header">
+              <div class="project-icon-wrap">🧠</div>
+              <span class="project-status">ONGOING</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Personal Research Archive</h3>
+              <p class="project-desc">Arsip riset personal yang terus berkembang — kumpulan catatan, analisis, dan pemikiran mendalam tentang berbagai topik yang selalu diperbarui dan disempurnakan seiring waktu.</p>
+              <div class="project-tags">
+                <span class="tag tag-cyan">Archive</span>
+                <span class="tag tag-blue">Personal</span>
+                <span class="tag tag-accent">Living Doc</span>
+              </div>
+              <div class="project-links">
+                <a href="#contact" class="project-link">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  Request Access
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         RESEARCH SECTION
+         ══════════════════════════════════════════ -->
+    <section id="research" class="research" aria-label="Research interests">
+      <div class="container section-py">
+        <div class="reveal">
+          <div class="section-label">Interests</div>
+          <h2 class="section-title">Minat <span>Riset</span></h2>
+          <p class="section-desc" style="margin-top:1rem;">Area-area yang saya dalami dan terus kembangkan wawasannya.</p>
+        </div>
+
+        <div class="research-content">
+          <div>
+            <article class="research-area-card reveal" style="--clr-line:var(--clr-cyan);">
+              <div class="research-area-icon">📊</div>
+              <h3 class="research-area-title">Data &amp; Information Analysis</h3>
+              <p class="research-area-desc">Menganalisis kumpulan data dan informasi untuk menemukan pola, korelasi, dan wawasan tersembunyi yang tidak terlihat di permukaan.</p>
+            </article>
+            <article class="research-area-card reveal delay-1" style="--clr-line:var(--clr-blue-primary);">
+              <div class="research-area-icon">🌐</div>
+              <h3 class="research-area-title">Social &amp; Cultural Research</h3>
+              <p class="research-area-desc">Riset tentang dinamika sosial, budaya, dan perilaku manusia — memahami "mengapa" di balik setiap fenomena yang terjadi di masyarakat.</p>
+            </article>
+            <article class="research-area-card reveal delay-2" style="--clr-line:var(--clr-accent);">
+              <div class="research-area-icon">🔬</div>
+              <h3 class="research-area-title">Interdisciplinary Study</h3>
+              <p class="research-area-desc">Menjelajahi irisan antara berbagai disiplin ilmu — menemukan koneksi yang tidak terduga dan menciptakan sintesis pengetahuan baru.</p>
+            </article>
+            <article class="research-area-card reveal delay-3" style="--clr-line:var(--clr-blue-light);">
+              <div class="research-area-icon">💡</div>
+              <h3 class="research-area-title">Strategic Intelligence</h3>
+              <p class="research-area-desc">Mengolah informasi untuk menghasilkan wawasan strategis yang dapat mendukung pengambilan keputusan yang lebih baik dan terukur.</p>
+            </article>
+          </div>
+
+          <div class="radar-wrap reveal-scale delay-2">
+            <h3 style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--clr-cyan-dim);letter-spacing:0.15em;text-transform:uppercase;text-align:center;margin-bottom:1rem;">Skill Radar</h3>
+            <div class="radar-canvas-wrap">
+              <canvas id="radar-chart" width="280" height="280" aria-label="Skill radar chart"></canvas>
+            </div>
+            <div class="radar-legend">
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Research</div>
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Analysis</div>
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Thinking</div>
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Enhance</div>
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Writing</div>
+              <div class="radar-legend-item"><span class="radar-legend-dot"></span>Data Viz</div>
+            </div>
+
+            <div style="width:100%;margin-top:2rem;">
+              <h3 style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--clr-cyan-dim);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Education</h3>
+              <div class="timeline">
+                <div class="timeline-item reveal">
+                  <div class="timeline-date">2023 — 2026</div>
+                  <div class="timeline-title">SMA Negeri 1 Kertosono</div>
+                  <div class="timeline-subtitle">Nganjuk, Jawa Timur</div>
+                  <p class="timeline-desc">Masa SMA yang membentuk kemampuan berpikir kritis dan mengasah naluri riset yang mendalam.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════
+         CONTACT SECTION
+         ══════════════════════════════════════════ -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div class="container section-py">
+        <div class="contact-grid">
+
+          <div>
+            <div class="section-label reveal">Get in Touch</div>
+            <h2 class="contact-info-title reveal delay-1">Mari <span>Terhubung</span></h2>
+            <p class="contact-info-desc reveal delay-2">Tertarik untuk berkolaborasi, mendiskusikan riset, atau sekadar ngobrol tentang analisis? Saya senang mendengarnya.</p>
+
+            <div class="contact-details reveal delay-3">
+              <div class="contact-detail">
+                <div class="contact-detail-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;">Email</div>
+                  <a href="mailto:khalifaturrasyid@email.com" style="color:var(--clr-white);transition:color .2s;">khalifaturrasyid@email.com</a>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-detail-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;">Lokasi</div>
+                  <span>Kertosono, Nganjuk — Jawa Timur, Indonesia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal delay-4">
+              <div style="font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--clr-muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem;">Find Me On</div>
+              <div class="social-links">
+                <a href="#" class="social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                  LinkedIn
+                </a>
+                <a href="#" class="social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                  GitHub
+                </a>
+                <a href="#" class="social-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  X / Twitter
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal-right delay-2">
+            <form id="contact-form" aria-label="Send a message">
+              <div class="glass-panel" style="padding:2rem;">
+                <h3 style="font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--clr-cyan-dim);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;">Kirim Pesan</h3>
+                <div class="form-group">
+                  <label class="form-label" for="c-name">Nama</label>
+                  <input type="text" id="c-name" name="name" class="form-input" placeholder="Nama Anda" required autocomplete="name"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-email">Email</label>
+                  <input type="email" id="c-email" name="email" class="form-input" placeholder="email@domain.com" required autocomplete="email"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-subject">Subjek</label>
+                  <input type="text" id="c-subject" name="subject" class="form-input" placeholder="Topik pesan Anda"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="c-msg">Pesan</label>
+                  <textarea id="c-msg" name="message" class="form-input" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary form-submit" style="width:100%;justify-content:center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  KIRIM PESAN
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end .page-wrapper -->
+
+  <footer role="contentinfo">
+    <div class="footer">
+      <p class="footer-copy">&copy; 2026 <span>Khalifatur Rasyid</span>. Built with passion &amp; precision.</p>
+      <button id="back-top" class="footer-back-top" aria-label="Back to top">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        Back to Top
+      </button>
+    </div>
+  </footer>
+
+  <noscript><p style="color:#00d4ff;font-family:monospace;text-align:center;padding:4rem;">JavaScript diperlukan untuk pengalaman terbaik.</p></noscript>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════════════════════════
+// BACKGROUND PARTICLE CANVAS
+// ══════════════════════════════════════════════════════════
+(function() {
+  const canvas = document.getElementById('main-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const mouse = {x:-999, y:-999};
+  const MAX_DIST = 130, COUNT = 65;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    particles = Array.from({length:COUNT}, () => ({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.6, vy:(Math.random()-.5)*.6,
+      r:Math.random()*2+1, alpha:Math.random()*.35+.1
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<100){p.x+=(dx/d)*1.5;p.y+=(dy/d)*1.5;}
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,212,255,${p.alpha})`;
+      ctx.fill();
+    });
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const a=particles[i],b=particles[j];
+        const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<MAX_DIST){
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(15,111,255,${(1-d/MAX_DIST)*.12})`;
+          ctx.lineWidth=.8;ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',resize);
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+  resize();draw();
+})();
+
+// ══════════════════════════════════════════════════════════
+// CUSTOM CURSOR
+// ══════════════════════════════════════════════════════════
+(function() {
+  const cursor = document.getElementById('cursor');
+  if (!cursor) return;
+  const dot = cursor.querySelector('.cursor-dot');
+  const ring = cursor.querySelector('.cursor-ring');
+  let pos={x:-100,y:-100},rPos={x:-100,y:-100};
+  let trail=[];
+
+  document.addEventListener('mousemove',e=>{pos.x=e.clientX;pos.y=e.clientY;});
+  document.addEventListener('mouseleave',()=>cursor.style.opacity='0');
+  document.addEventListener('mouseenter',()=>cursor.style.opacity='1');
+  document.addEventListener('mousedown',e=>{cursor.classList.add('clicking');spawnBurst(e.clientX,e.clientY);});
+  document.addEventListener('mouseup',()=>cursor.classList.remove('clicking'));
+  document.addEventListener('mouseover',e=>{if(e.target.closest('button,a,.card,.project-card,.skill-hex,.social-link,.nav-link'))cursor.classList.add('hovering');});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('button,a,.card,.project-card,.skill-hex,.social-link,.nav-link'))cursor.classList.remove('hovering');});
+
+  function spawnBurst(x,y){
+    for(let i=0;i<8;i++){
+      const angle=(i/8)*Math.PI*2,speed=Math.random()*4+2,size=Math.random()*5+2;
+      const colors=['#00d4ff','#0f6fff','#00f5d4'];
+      const color=colors[Math.floor(Math.random()*colors.length)];
+      const el=document.createElement('div');
+      el.style.cssText=`position:fixed;width:${size}px;height:${size}px;border-radius:50%;background:${color};pointer-events:none;z-index:9997;box-shadow:0 0 ${size*2}px ${color};`;
+      document.body.appendChild(el);
+      trail.push({el,x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1});
+    }
+  }
+
+  // Drag trail
+  let isDragging=false;
+  document.addEventListener('mousedown',()=>isDragging=true);
+  document.addEventListener('mouseup',()=>isDragging=false);
+  document.addEventListener('mousemove',e=>{
+    if(isDragging&&Math.random()>.5){
+      const el=document.createElement('div');
+      const size=Math.random()*3+2;
+      el.style.cssText=`position:fixed;width:${size}px;height:${size}px;border-radius:50%;background:rgba(0,212,255,.5);pointer-events:none;z-index:9996;`;
+      document.body.appendChild(el);
+      trail.push({el,x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,life:.7});
+    }
+  },{passive:true});
+
+  function tick(){
+    rPos.x+=(pos.x-rPos.x)*.15; rPos.y+=(pos.y-rPos.y)*.15;
+    if(dot){dot.style.left=pos.x+'px';dot.style.top=pos.y+'px';}
+    if(ring){ring.style.left=rPos.x+'px';ring.style.top=rPos.y+'px';}
+    trail=trail.filter(p=>{
+      p.life-=0.04;p.x+=p.vx;p.y+=p.vy;p.vx*=.94;p.vy*=.94;
+      p.el.style.opacity=p.life;p.el.style.left=p.x+'px';p.el.style.top=p.y+'px';
+      p.el.style.transform=`translate(-50%,-50%) scale(${p.life})`;
+      if(p.life<=0){p.el.remove();return false;}return true;
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // Click ripple (non-interactive areas)
+  document.addEventListener('click',e=>{
+    if(e.target.closest('button,a,input,textarea'))return;
+    const el=document.createElement('div');
+    el.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:0;height:0;border-radius:50%;border:2px solid rgba(0,212,255,.35);transform:translate(-50%,-50%);pointer-events:none;z-index:9990;animation:rippleExpand 1s ease-out forwards;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1100);
+  });
+})();
+
+// ══════════════════════════════════════════════════════════
+// TYPED TEXT
+// ══════════════════════════════════════════════════════════
+(function() {
+  const el = document.querySelector('.typed-text');
+  if (!el) return;
+  const phrases=['Research Analyst','Data Enthusiast','Information Enhancer','Fresh Graduate','Critical Thinker','Knowledge Synthesizer'];
+  let pi=0,ci=0,del=false;
+  function tick(){
+    const phrase=phrases[pi];
+    if(!del){el.textContent=phrase.slice(0,ci+1);ci++;if(ci>=phrase.length){del=true;setTimeout(tick,2200);return;}}
+    else{el.textContent=phrase.slice(0,ci-1);ci--;if(ci<0){del=false;pi=(pi+1)%phrases.length;}}
+    setTimeout(tick,del?38:72);
+  }
+  setTimeout(tick,600);
+})();
+
+// ══════════════════════════════════════════════════════════
+// SCROLL ANIMATIONS
+// ══════════════════════════════════════════════════════════
+(function() {
+  // Reveal
+  function initReveal() {
+    const targets = document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale');
+    if(!targets.length)return;
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');obs.unobserve(e.target);}});
+    },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(t=>obs.observe(t));
+  }
+
+  // Skill bars
+  function initSkillBars() {
+    const bars = document.querySelectorAll('.skill-bar-fill');
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const fill=e.target, t=fill.dataset.target||'0';
+          setTimeout(()=>fill.style.width=t+'%',150);
+          obs.unobserve(fill);
+        }
+      });
+    },{threshold:.3});
+    bars.forEach(b=>obs.observe(b));
+  }
+
+  // Nav scroll effect
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll',()=>{
+    if(nav) nav.classList.toggle('scrolled', window.scrollY>60);
+  },{passive:true});
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(l=>l.classList.toggle('active',l.dataset.section===e.target.id));
+      }
+    });
+  },{threshold:.4});
+  sections.forEach(s=>navObs.observe(s));
+
+  // Progress bar
+  const prog = document.getElementById('scroll-progress');
+  if(prog){
+    window.addEventListener('scroll',()=>{
+      const total=document.documentElement.scrollHeight-window.innerHeight;
+      prog.style.width=(total>0?(window.scrollY/total)*100:0)+'%';
+    },{passive:true});
+  }
+
+  // Count up
+  const counters = document.querySelectorAll('[data-count]');
+  const cntObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target, target=parseInt(el.dataset.count,10), suffix=el.dataset.suffix||'';
+        const dur=1400, start=performance.now();
+        const tick=now=>{
+          const t=Math.min((now-start)/dur,1);
+          el.textContent=Math.floor((1-(1-t)**3)*target)+suffix;
+          if(t<1)requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        cntObs.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>cntObs.observe(c));
+
+  // Parallax
+  const orb1=document.querySelector('.hero-orb-1');
+  const orb2=document.querySelector('.hero-orb-2');
+  window.addEventListener('scroll',()=>{
+    const sy=window.scrollY;
+    if(orb1)orb1.style.transform=`translateY(${sy*.15}px)`;
+    if(orb2)orb2.style.transform=`translateY(${sy*-.1}px)`;
+  },{passive:true});
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+
+  // Section cursor glow
+  document.querySelectorAll('.skills,.research,.projects').forEach(sec=>{
+    sec.addEventListener('mousemove',e=>{
+      const r=sec.getBoundingClientRect();
+      sec.style.setProperty('--glow-x',(e.clientX-r.left)+'px');
+      sec.style.setProperty('--glow-y',(e.clientY-r.top)+'px');
+    },{passive:true});
+  });
+
+  initReveal();
+  initSkillBars();
+})();
+
+// ══════════════════════════════════════════════════════════
+// CARD EFFECTS
+// ══════════════════════════════════════════════════════════
+(function() {
+  // Tilt on project cards
+  document.querySelectorAll('.project-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      const cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const rx=(e.clientY-cy)/(r.height/2)*6;
+      const ry=-(e.clientX-cx)/(r.width/2)*6;
+      card.style.transform=`perspective(600px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+
+  // Glow on general cards
+  document.querySelectorAll('.card,.research-area-card,.stat-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      const r=btn.getBoundingClientRect();
+      const mx=(e.clientX-(r.left+r.width/2))/r.width*12;
+      const my=(e.clientY-(r.top+r.height/2))/r.height*12;
+      btn.style.transform=`translate(${mx}px,${my}px)`;
+    });
+    btn.addEventListener('mouseleave',()=>btn.style.transform='');
+  });
+})();
+
+// ══════════════════════════════════════════════════════════
+// RADAR CHART CANVAS
+// ══════════════════════════════════════════════════════════
+(function() {
+  const canvas = document.getElementById('radar-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  const cx = size/2, cy = size/2, r = size*.35;
+  const data = [
+    {label:'Research', value:.95},
+    {label:'Analysis', value:.92},
+    {label:'Thinking', value:.90},
+    {label:'Enhance',  value:.95},
+    {label:'Writing',  value:.82},
+    {label:'Data Viz', value:.75},
+  ];
+  const n = data.length;
+
+  function getPoint(i, radius, offset=0) {
+    const angle = (i/n)*Math.PI*2 - Math.PI/2 + offset;
+    return {x: cx+radius*Math.cos(angle), y: cy+radius*Math.sin(angle)};
+  }
+
+  function drawStatic() {
+    // BG rings
+    for(let l=1;l<=5;l++){
+      const rad=(r*l)/5;
+      ctx.beginPath();
+      for(let i=0;i<n;i++){const p=getPoint(i,rad);i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);}
+      ctx.closePath();
+      ctx.strokeStyle=`rgba(30,127,255,${.06+l*.04})`;ctx.lineWidth=1;ctx.stroke();
+    }
+    // Spokes
+    for(let i=0;i<n;i++){
+      const p=getPoint(i,r);
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);
+      ctx.strokeStyle='rgba(30,127,255,.12)';ctx.lineWidth=1;ctx.stroke();
+    }
+  }
+
+  function drawData(progress) {
+    drawStatic();
+    ctx.beginPath();
+    data.forEach((d,i)=>{
+      const p=getPoint(i,r*d.value*progress);
+      i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle=`rgba(0,212,255,${.12*progress})`;ctx.fill();
+    ctx.strokeStyle=`rgba(0,212,255,${.7*progress})`;ctx.lineWidth=2;ctx.stroke();
+    data.forEach((d,i)=>{
+      const p=getPoint(i,r*d.value*progress);
+      ctx.beginPath();ctx.arc(p.x,p.y,4*Math.max(progress,.3),0,Math.PI*2);
+      ctx.fillStyle='#00d4ff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+    });
+    ctx.font="11px 'JetBrains Mono',monospace";
+    ctx.fillStyle=`rgba(240,246,255,${.65*progress})`;ctx.textAlign='center';
+    data.forEach((d,i)=>{
+      const p=getPoint(i,r*1.22);ctx.fillText(d.label,p.x,p.y+4);
+    });
+  }
+
+  // Draw static immediately
+  drawStatic();
+
+  // Animate on scroll
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const start=performance.now();
+        const anim=now=>{
+          const t=Math.min((now-start)/1200,1);
+          const ease=1-Math.pow(1-t,3);
+          ctx.clearRect(0,0,size,size);
+          drawData(ease);
+          if(t<1)requestAnimationFrame(anim);
+        };
+        requestAnimationFrame(anim);
+        obs.unobserve(canvas);
+      }
+    });
+  },{threshold:.3});
+  obs.observe(canvas);
+})();
+
+// ══════════════════════════════════════════════════════════
+// HERO VIS BARS
+// ══════════════════════════════════════════════════════════
+(function() {
+  const container = document.getElementById('hero-vis-bars');
+  if (!container) return;
+  const heights=[70,55,85,60,90,45,75,65];
+  heights.forEach((h,i)=>{
+    const bar=document.createElement('div');
+    bar.className='vis-bar';
+    bar.style.height=h+'%';
+    bar.style.animationDelay=(i*.15)+'s';
+    container.appendChild(bar);
+  });
+})();
+
+// ══════════════════════════════════════════════════════════
+// MOBILE NAV + MISC
+// ══════════════════════════════════════════════════════════
+(function() {
+  // Mobile nav
+  const ham=document.querySelector('.nav-hamburger');
+  const links=document.querySelector('.nav-links');
+  if(ham&&links){
+    ham.addEventListener('click',()=>{
+      const open=links.classList.toggle('open');
+      ham.classList.toggle('open',open);
+      ham.setAttribute('aria-expanded',open);
+      document.body.style.overflow=open?'hidden':'';
+    });
+    links.querySelectorAll('.nav-link').forEach(l=>{
+      l.addEventListener('click',()=>{
+        links.classList.remove('open');ham.classList.remove('open');
+        ham.setAttribute('aria-expanded','false');document.body.style.overflow='';
+      });
+    });
+  }
+
+  // Back to top
+  const backTop=document.getElementById('back-top');
+  if(backTop) backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Greeting
+  const greeting=document.getElementById('hero-greeting');
+  if(greeting){
+    const h=new Date().getHours();
+    if(h>=5&&h<12) greeting.textContent='Good Morning ☀️';
+    else if(h>=12&&h<17) greeting.textContent='Good Afternoon 🌤️';
+    else if(h>=17&&h<21) greeting.textContent='Good Evening 🌆';
+    else greeting.textContent='Night Owl Mode 🦉';
+  }
+
+  // Skill hex hover sound (visual pulse)
+  document.querySelectorAll('.skill-hex').forEach(hex=>{
+    hex.addEventListener('mouseenter',()=>{
+      hex.style.animation='none';
+      void hex.offsetHeight;
+      hex.style.animation='popIn .3s var(--ease-spring) forwards';
+    });
+    hex.addEventListener('mouseleave',()=>{hex.style.animation='';});
+  });
+
+  // Contact form
+  const form=document.getElementById('contact-form');
+  if(form){
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const btn=form.querySelector('.form-submit');
+      const orig=btn.textContent;
+      btn.textContent='SENDING...';btn.disabled=true;
+      await new Promise(r=>setTimeout(r,1500));
+      btn.textContent='✓ TRANSMITTED';
+      btn.style.cssText+='background:rgba(0,245,212,.12);color:#00f5d4;border:1px solid rgba(0,245,212,.3);';
+      setTimeout(()=>{
+        btn.textContent=orig;btn.disabled=false;
+        btn.style.cssText='';form.reset();
+      },3000);
+    });
+  }
+
+  // Page entrance
+  document.body.style.opacity='0';
+  requestAnimationFrame(()=>{
+    document.body.style.transition='opacity .6s ease';
+    document.body.style.opacity='1';
+  });
+})();
+</script>
+
+</body>
+</html>

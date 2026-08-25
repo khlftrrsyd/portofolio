@@ -1,0 +1,512 @@
+/* ============================================================
+   GATE.CSS — Activation Gate (index.html) Styles
+   ============================================================ */
+
+/* ── Gate Body ── */
+body.gate-body {
+  background-color: var(--clr-bg-deep);
+  cursor: none;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── Canvas Background ── */
+#gate-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Scan Lines Overlay ── */
+.gate-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  animation: fadeIn 2s ease forwards;
+}
+
+/* ── Animated Scan Line ── */
+.gate-scan-beam {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--clr-cyan-dim), transparent);
+  z-index: 2;
+  animation: scanLine 6s linear infinite;
+  pointer-events: none;
+}
+
+/* ── Corner Decorators ── */
+.gate-corners {
+  position: fixed;
+  inset: 2rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gate-corners::before,
+.gate-corners::after,
+.gate-corners .corner-br,
+.gate-corners .corner-bl {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  animation: fadeIn 1s var(--ease-out) 0.5s forwards;
+}
+
+.gate-corners::before {
+  top: 0; left: 0;
+  border-top: 2px solid var(--clr-cyan);
+  border-left: 2px solid var(--clr-cyan);
+  box-shadow: inset 0 0 10px rgba(0,212,255,0.2), 0 0 10px rgba(0,212,255,0.3);
+}
+
+.gate-corners::after {
+  top: 0; right: 0;
+  border-top: 2px solid var(--clr-cyan);
+  border-right: 2px solid var(--clr-cyan);
+  box-shadow: inset 0 0 10px rgba(0,212,255,0.2), 0 0 10px rgba(0,212,255,0.3);
+}
+
+.gate-corners .corner-br {
+  bottom: 0; right: 0;
+  border-bottom: 2px solid var(--clr-cyan);
+  border-right: 2px solid var(--clr-cyan);
+  box-shadow: inset 0 0 10px rgba(0,212,255,0.2), 0 0 10px rgba(0,212,255,0.3);
+}
+
+.gate-corners .corner-bl {
+  bottom: 0; left: 0;
+  border-bottom: 2px solid var(--clr-cyan);
+  border-left: 2px solid var(--clr-cyan);
+  box-shadow: inset 0 0 10px rgba(0,212,255,0.2), 0 0 10px rgba(0,212,255,0.3);
+}
+
+/* ── Status Line ── */
+.gate-status {
+  position: fixed;
+  top: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--clr-cyan-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.8s forwards;
+}
+
+.gate-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-cyan);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.gate-status-text::after {
+  content: attr(data-text);
+}
+
+/* ── Gate Main Content ── */
+.gate-main {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ── ID Badge ── */
+.gate-id-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--clr-cyan-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--clr-border-cyan);
+  border-radius: var(--radius-full);
+  background: rgba(0,212,255,0.05);
+  opacity: 0;
+  animation: fadeDown 0.8s var(--ease-out) 0.6s forwards;
+}
+
+.gate-id-badge .badge-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-cyan);
+  box-shadow: var(--glow-sm-cyan);
+  animation: pulse 2s ease infinite;
+}
+
+/* ── Glitch Heading ── */
+.gate-title-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out) 0.9s forwards;
+}
+
+.gate-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-tight);
+  color: var(--clr-white);
+  letter-spacing: -0.02em;
+  animation: glitchSkew 8s ease-in-out infinite;
+  position: relative;
+}
+
+.gate-title .word-cyan {
+  color: var(--clr-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.gate-title::before,
+.gate-title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 0;
+}
+
+.gate-title::before {
+  color: rgba(255, 0, 80, 0.7);
+  animation: glitch 5s 1s infinite linear;
+}
+
+.gate-title::after {
+  color: rgba(0, 212, 255, 0.7);
+  animation: glitch2 5s 2s infinite linear;
+}
+
+/* ── Subtitle ── */
+.gate-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: var(--clr-muted);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 1.2s forwards;
+}
+
+.gate-subtitle .typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--clr-cyan);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Enter Button ── */
+.gate-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 1.5s forwards;
+}
+
+.gate-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.1em;
+  color: var(--clr-bg-deep);
+  background: linear-gradient(135deg, var(--clr-cyan) 0%, var(--clr-blue-primary) 100%);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: none;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1);
+  user-select: none;
+}
+
+.gate-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.gate-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.5), 0 0 100px rgba(0, 212, 255, 0.2), 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gate-btn:active {
+  transform: scale(0.98);
+}
+
+.gate-btn .btn-icon {
+  font-size: 1.2em;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.gate-btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* Ripple Effect on btn */
+.gate-btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.4);
+  animation: rippleExpand 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Orbiting rings around button */
+.gate-btn-wrap .orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  pointer-events: none;
+  animation: spin linear infinite;
+}
+
+.gate-btn-wrap .orbit-ring:nth-child(1) {
+  width: 140px;
+  height: 140px;
+  border-color: rgba(0, 212, 255, 0.15);
+  animation-duration: 8s;
+}
+
+.gate-btn-wrap .orbit-ring:nth-child(2) {
+  width: 190px;
+  height: 190px;
+  border-color: rgba(15, 111, 255, 0.1);
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.gate-btn-wrap .orbit-ring:nth-child(3) {
+  width: 240px;
+  height: 240px;
+  border-color: rgba(0, 245, 212, 0.07);
+  animation-duration: 20s;
+}
+
+/* Button hint text */
+.gate-btn-hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--clr-subtle);
+  letter-spacing: 0.1em;
+  animation: pulse 3s ease infinite;
+}
+
+/* ── Loading State (after click) ── */
+.gate-btn.loading {
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--clr-navy-mid), var(--clr-navy-light));
+  color: var(--clr-cyan);
+  border: 1px solid var(--clr-border-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.gate-btn.loading .btn-text {
+  animation: pulse 0.8s ease infinite;
+}
+
+/* ── Loading Bar ── */
+.gate-loader {
+  position: fixed;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 80vw);
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gate-loader.visible {
+  opacity: 1;
+}
+
+.gate-loader-track {
+  width: 100%;
+  height: 2px;
+  background: var(--clr-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.gate-loader-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--clr-blue-primary), var(--clr-cyan));
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px var(--clr-cyan);
+}
+
+.gate-loader-text {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--clr-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── Stats Bar (bottom) ── */
+.gate-stats-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--clr-subtle);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+}
+
+.gate-stats-bar .stat {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.gate-stats-bar .stat-label {
+  color: var(--clr-muted);
+}
+
+.gate-stats-bar .stat-value {
+  color: var(--clr-cyan-dim);
+}
+
+/* ── Full Page Transition Overlay ── */
+#gate-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.gate-bar {
+  background: var(--clr-bg-deep);
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+
+/* ── Custom Cursor ── */
+#gate-cursor {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+#gate-cursor .cursor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-cyan);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+
+#gate-cursor .cursor-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 212, 255, 0.6);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), border-color 0.3s ease;
+}
+
+#gate-cursor.hovering .cursor-ring {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(0, 212, 255, 0.9);
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+}
+
+/* ── Floating Data Points ── */
+.gate-data-point {
+  position: fixed;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(0,212,255,0.2);
+  pointer-events: none;
+  z-index: 2;
+  animation: float var(--float-dur, 6s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .gate-title {
+    font-size: 2.2rem;
+  }
+  .gate-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+  }
+  .gate-btn {
+    padding: 0.8rem 1.8rem;
+    font-size: var(--fs-base);
+  }
+  .gate-stats-bar {
+    gap: 1rem;
+    font-size: 0.6rem;
+  }
+}
